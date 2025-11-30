@@ -45,11 +45,11 @@ function Header() {
           <Link href="/wellness-score" className="text-sm font-medium hover:text-primary transition-colors">
             Wellness Score
           </Link>
+          <Link href="/tele-medication" className="text-sm font-medium hover:text-primary transition-colors">
+            Tele-Medication
+          </Link>
           <Link href="/mental-health-awareness" className="text-sm font-medium text-primary transition-colors">
             Mental Health Awareness
-          </Link>
-          <Link href="#about" className="text-sm font-medium hover:text-primary transition-colors">
-            About Us
           </Link>
           <Link href="#services" className="text-sm font-medium hover:text-primary transition-colors">
             Services
@@ -101,18 +101,18 @@ function Header() {
               Wellness Score
             </Link>
             <Link
+              href="/tele-medication"
+              className="text-sm font-medium hover:text-primary transition-colors"
+              onClick={() => setIsMenuOpen(false)}
+            >
+              Tele-Medication
+            </Link>
+            <Link
               href="/mental-health-awareness"
               className="text-sm font-medium text-primary transition-colors"
               onClick={() => setIsMenuOpen(false)}
             >
               Mental Health Awareness
-            </Link>
-            <Link
-              href="#about"
-              className="text-sm font-medium hover:text-primary transition-colors"
-              onClick={() => setIsMenuOpen(false)}
-            >
-              About Us
             </Link>
             <Link
               href="#services"
@@ -539,11 +539,6 @@ function Footer() {
               <li>
                 <Link href="/mental-health-awareness" className="text-muted-foreground hover:text-primary transition-colors">
                   Mental Health Awareness
-                </Link>
-              </li>
-              <li>
-                <Link href="#about" className="text-muted-foreground hover:text-primary transition-colors">
-                  About Us
                 </Link>
               </li>
             </ul>

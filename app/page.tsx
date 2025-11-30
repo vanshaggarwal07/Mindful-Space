@@ -9,6 +9,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Heart, Brain, Smile, Users, ArrowRight, CheckCircle, Menu, X } from "lucide-react"
 import { useState } from "react"
 import coverphoto from '@/coverphoto.jpg';
+import { useLanguage } from "@/contexts/LanguageContext"
+import { LanguageSwitcher } from "@/components/LanguageSwitcher"
 
 export default function Home() {
   return (
@@ -29,9 +31,10 @@ export default function Home() {
 
 function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const { t, language } = useLanguage()
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+    <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60" lang={language}>
       <div className="container flex h-16 items-center justify-between">
         <Link href="/" className="flex items-center gap-2">
           <Heart className="h-6 w-6 text-primary" />
@@ -40,35 +43,34 @@ function Header() {
 
         <nav className="hidden md:flex gap-6">
           <Link href="/" className="text-sm font-medium hover:text-primary transition-colors">
-            Home
+            {t("nav.home")}
           </Link>
           <Link href="/games" className="text-sm font-medium hover:text-primary transition-colors">
-            Interactive Games
+            {t("nav.games")}
           </Link>
           <Link href="/wellness-score" className="text-sm font-medium hover:text-primary transition-colors">
-            Wellness Score
+            {t("nav.wellness")}
           </Link>
-          <Link href="#about" className="text-sm font-medium hover:text-primary transition-colors">
-            About Us
+          <Link href="/tele-medication" className="text-sm font-medium hover:text-primary transition-colors">
+            {t("nav.telemed")}
           </Link>
           <Link href="/edutech" className="text-sm font-medium hover:text-primary transition-colors">
-            EduTech
+            {t("nav.edutech")}
           </Link>
           <Link href="#contact" className="text-sm font-medium hover:text-primary transition-colors">
-            Contact
+            {t("nav.contact")}
           </Link>
         </nav>
 
-        <div className="hidden md:flex gap-4">
-        <Link href="/login" className="text-sm font-medium hover:text-primary transition-colors">
-         <Button variant="outline" size="sm">
-            Log In
-          </Button>
+        <div className="hidden md:flex gap-4 items-center">
+          <LanguageSwitcher />
+          <Link href="/login" className="text-sm font-medium hover:text-primary transition-colors">
+            <Button variant="outline" size="sm">
+              {t("nav.login")}
+            </Button>
           </Link>
-
           <Link href="/signup" className="text-sm font-medium hover:text-primary transition-colors">
-          <Button size="sm">Get Started</Button>
-            
+            <Button size="sm">{t("nav.signup")}</Button>
           </Link>
         </div>
 
@@ -85,50 +87,51 @@ function Header() {
               className="text-sm font-medium hover:text-primary transition-colors"
               onClick={() => setIsMenuOpen(false)}
             >
-              Home
+              {t("nav.home")}
             </Link>
             <Link
               href="/games"
               className="text-sm font-medium hover:text-primary transition-colors"
               onClick={() => setIsMenuOpen(false)}
             >
-              Interactive Games
+              {t("nav.games")}
             </Link>
             <Link
               href="/wellness-score"
               className="text-sm font-medium hover:text-primary transition-colors"
               onClick={() => setIsMenuOpen(false)}
             >
-              Wellness Score
+              {t("nav.wellness")}
             </Link>
             <Link
-              href="#about"
+              href="/tele-medication"
               className="text-sm font-medium hover:text-primary transition-colors"
               onClick={() => setIsMenuOpen(false)}
             >
-              About Us
+              {t("nav.telemed")}
             </Link>
             <Link
               href="/edutech"
               className="text-sm font-medium hover:text-primary transition-colors"
               onClick={() => setIsMenuOpen(false)}
             >
-              EduTech
+              {t("nav.edutech")}
             </Link>
             <Link
               href="#contact"
               className="text-sm font-medium hover:text-primary transition-colors"
               onClick={() => setIsMenuOpen(false)}
             >
-              Contact
+              {t("nav.contact")}
             </Link>
           </nav>
-          <div className="flex gap-4 mt-6">
+          <div className="flex flex-col gap-4 mt-6">
+            <LanguageSwitcher />
             <Button variant="outline" size="sm" className="w-full">
-              Log In
+              {t("nav.login")}
             </Button>
             <Button size="sm" className="w-full">
-              Get Started
+              {t("nav.signup")}
             </Button>
           </div>
         </div>
@@ -138,41 +141,46 @@ function Header() {
 }
 
 function HeroSection() {
+  const { t, language } = useLanguage()
   return (
-    <section className="relative py-20 md:py-28 overflow-hidden">
+    <section className="relative py-20 md:py-28 overflow-hidden" lang={language}>
       <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-background z-0"></div>
       <div className="container relative z-10">
         <div className="grid gap-10 lg:grid-cols-2 lg:gap-16 items-center">
           <div className="space-y-6">
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight">
-              Begin Your Journey to <span className="text-primary">Mental Wellness</span>
+              {t("home.heroTitle")} <span className="text-primary">{t("home.heroTitleHighlight")}</span>
             </h1>
             <p className="text-xl text-muted-foreground max-w-[600px]">
-              Discover a path to inner peace and emotional balance with our personalized mental wellness programs,
-              interactive games, and progress tracking.
+              {t("home.heroDescription")}
             </p>
 
 
             <div className="flex flex-col sm:flex-row gap-4">
             <Link href="/signup" className="text-sm font-medium hover:text-primary transition-colors">
               <Button size="lg" className="px-8 group">
-                Start Your Journey
+                {t("home.startJourney")}
                 <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
               </Button>
             </Link>
               <Button size="lg" variant="outline" className="group">
                 <Link href="/games" className="flex items-center">
-                  Try Our Games
+                  {t("home.tryGames")}
                   <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </Link>
               </Button>
             </div>
             <div className="flex items-center gap-4 pt-4">
               <div className="flex -space-x-2">
-                {[1, 2, 3, 4].map((i) => (
+                {[
+                  "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop&crop=face",
+                  "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop&crop=face",
+                  "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop&crop=face",
+                  "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&h=80&fit=crop&crop=face"
+                ].map((src, i) => (
                   <div key={i} className="h-10 w-10 rounded-full border-2 border-background overflow-hidden">
                     <Image
-                      src={`/placeholder.svg?height=40&width=40&text=User${i}`}
+                      src={src}
                       alt="User"
                       width={40}
                       height={40}
@@ -182,7 +190,7 @@ function HeroSection() {
                 ))}
               </div>
               <div className="text-sm">
-                <span className="font-medium">500+</span> people joined this month
+                <span className="font-medium">500+</span> {t("home.peopleJoined")}
               </div>
             </div>
           </div>
@@ -206,37 +214,37 @@ function HeroSection() {
 }
 
 function FeaturesSection() {
+  const { t, language } = useLanguage()
   const features = [
     {
       icon: <Brain className="h-10 w-10 text-primary" />,
-      title: "Personalized Approach",
-      description: "Tailored mental wellness plans designed specifically for your unique needs and goals.",
+      title: t("home.personalizedTitle"),
+      description: t("home.personalizedDesc"),
     },
     {
       icon: <Users className="h-10 w-10 text-primary" />,
-      title: "Expert Therapists",
-      description: "Connect with licensed professionals specialized in various mental health disciplines.",
+      title: t("home.expertsTitle"),
+      description: t("home.expertsDesc"),
     },
     {
       icon: <Smile className="h-10 w-10 text-primary" />,
-      title: "Interactive Games",
-      description:
-        "Engage with scientifically designed games that improve mental wellness while tracking your progress.",
+      title: t("home.gamesTitle"),
+      description: t("home.gamesDesc"),
     },
     {
       icon: <Heart className="h-10 w-10 text-primary" />,
-      title: "Wellness Tracking",
-      description: "Monitor your mental health journey with our comprehensive wellness score dashboard.",
+      title: t("home.trackingTitle"),
+      description: t("home.trackingDesc"),
     },
   ]
 
   return (
-    <section id="features" className="py-20 bg-muted/50">
+    <section id="features" className="py-20 bg-muted/50" lang={language}>
       <div className="container">
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">Features Designed for Your Mental Wellness</h2>
+          <h2 className="text-3xl md:text-4xl font-bold mb-4">{t("home.featuresTitle")}</h2>
           <p className="text-xl text-muted-foreground">
-            Our comprehensive approach to mental wellness combines innovative tools with personalized care.
+            {t("home.featuresSubtitle")}
           </p>
         </div>
 
@@ -260,7 +268,7 @@ function FeaturesSection() {
         <div className="mt-12 text-center">
           <Button asChild size="lg" className="group">
             <Link href="/games">
-              Explore Our Interactive Games
+              {t("home.exploreGames")}
               <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>
           </Button>
@@ -271,15 +279,16 @@ function FeaturesSection() {
 }
 
 function AboutSection() {
+  const { t, language } = useLanguage()
   const benefits = [
-    "Evidence-based therapeutic approaches",
-    "Interactive games for mental wellness",
-    "Comprehensive wellness score tracking",
-    "Secure and confidential environment",
+    t("home.benefit1"),
+    t("home.benefit2"),
+    t("home.benefit3"),
+    t("home.benefit4"),
   ]
 
   return (
-    <section id="about" className="py-20">
+    <section id="about" className="py-20" lang={language}>
       <div className="container">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <div className="relative">
@@ -290,8 +299,8 @@ function AboutSection() {
             ></div>
             <div className="relative z-10 rounded-2xl overflow-hidden shadow-xl transform transition-transform hover:scale-[1.02] duration-500">
               <Image
-                src="/placeholder.svg?height=600&width=600&text=Our+Mission"
-                alt="Our mission"
+                src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=800&h=600&fit=crop"
+                alt="Our mission - people supporting mental wellness"
                 width={600}
                 height={600}
                 className="w-full h-auto"
@@ -300,14 +309,12 @@ function AboutSection() {
           </div>
 
           <div className="space-y-6">
-            <h2 className="text-3xl md:text-4xl font-bold">Our Mission for Mental Wellness</h2>
+            <h2 className="text-3xl md:text-4xl font-bold">{t("home.missionTitle")}</h2>
             <p className="text-lg text-muted-foreground">
-              At MindfulSpace, we believe everyone deserves access to quality mental health support. Our mission is to
-              break down barriers to mental wellness through accessible, personalized care that meets you where you are.
+              {t("home.missionDesc1")}
             </p>
             <p className="text-lg text-muted-foreground">
-              We've developed interactive games and wellness tracking tools that make mental health improvement engaging
-              and measurable, combining clinical expertise with innovative approaches.
+              {t("home.missionDesc2")}
             </p>
 
             <div className="space-y-3 pt-4">
@@ -321,12 +328,12 @@ function AboutSection() {
 
             <div className="flex flex-col sm:flex-row gap-4 pt-4">
               <Button size="lg" className="group">
-                Learn About Our Approach
+                {t("home.learnApproach")}
                 <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
               </Button>
               <Button size="lg" variant="outline" asChild className="group">
                 <Link href="/wellness-score">
-                  View Wellness Tracking
+                  {t("home.viewTracking")}
                   <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </Link>
               </Button>
@@ -339,6 +346,7 @@ function AboutSection() {
 }
 
 function TestimonialsSection() {
+  const { t, language } = useLanguage()
   const testimonials = [
     {
       quote:
@@ -361,13 +369,12 @@ function TestimonialsSection() {
   ]
 
   return (
-    <section id="testimonials" className="py-20 bg-muted/50">
+    <section id="testimonials" className="py-20 bg-muted/50" lang={language}>
       <div className="container">
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">Stories from Our Community</h2>
+          <h2 className="text-3xl md:text-4xl font-bold mb-4">{t("home.testimonialsTitle")}</h2>
           <p className="text-xl text-muted-foreground">
-            Hear from individuals who have transformed their mental wellness journey with our interactive tools and
-            support.
+            {t("home.testimonialsSubtitle")}
           </p>
         </div>
 
@@ -381,7 +388,11 @@ function TestimonialsSection() {
                 <div className="flex justify-center mb-4">
                   <div className="h-16 w-16 rounded-full overflow-hidden border-2 border-primary/20">
                     <Image
-                      src={`/placeholder.svg?height=64&width=64&text=User${index + 1}`}
+                      src={[
+                        "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=128&h=128&fit=crop&crop=face",
+                        "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=128&h=128&fit=crop&crop=face",
+                        "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=128&h=128&fit=crop&crop=face"
+                      ][index]}
                       alt={testimonial.author}
                       width={64}
                       height={64}
@@ -404,38 +415,38 @@ function TestimonialsSection() {
 }
 
 function ServicesSection() {
+  const { t, language } = useLanguage()
   const services = [
     {
-      title: "Individual Therapy",
-      description: "One-on-one sessions with licensed therapists tailored to your specific needs and goals.",
+      title: t("home.individualTherapy"),
+      description: t("home.individualDesc"),
       price: "$85",
       period: "per session",
-      image: "Individual.jpg",
+      image: "/Individual.jpg",
     },
     {
-      title: "Interactive Games",
-      description:
-        "Access to our full suite of mental wellness games with progress tracking and personalized recommendations.",
+      title: t("home.interactiveGames"),
+      description: t("home.interactiveDesc"),
       price: "$45",
       period: "per month",
-      image: "/placeholder.svg?height=120&width=120&text=Games",
+      image: "/InteractiveGames.avif",
     },
     {
-      title: "Wellness Programs",
-      description: "Comprehensive 8-week programs combining therapy, games, and wellness tracking for maximum results.",
+      title: t("home.wellnessPrograms"),
+      description: t("home.wellnessDesc"),
       price: "$299",
       period: "per program",
-      image: "/placeholder.svg?height=120&width=120&text=Programs",
+      image: "/WellnessPrograms.avif",
     },
   ]
 
   return (
-    <section id="services" className="py-20">
+    <section id="services" className="py-20" lang={language}>
       <div className="container">
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">Our Mental Wellness Services</h2>
+          <h2 className="text-3xl md:text-4xl font-bold mb-4">{t("home.servicesTitle")}</h2>
           <p className="text-xl text-muted-foreground">
-            Explore our range of services designed to support your mental health journey.
+            {t("home.servicesSubtitle")}
           </p>
         </div>
 
@@ -445,13 +456,13 @@ function ServicesSection() {
               key={index}
               className="border-none shadow-md hover:shadow-lg transition-all duration-300 hover:-translate-y-1 overflow-hidden"
             >
-              <div className="h-40 bg-muted flex items-center justify-center">
+              <div className="h-40 bg-muted flex items-center justify-center overflow-hidden">
                 <Image
-                  src={service.image || "/placeholder.svg"}
+                  src={service.image || "https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=240&h=160&fit=crop"}
                   alt={service.title}
-                  width={120}
-                  height={120}
-                  className="h-24 w-24 object-cover transition-transform hover:scale-110 duration-300"
+                  width={400}
+                  height={160}
+                  className="w-full h-full object-cover transition-transform hover:scale-110 duration-300"
                 />
               </div>
               <CardHeader>
@@ -466,7 +477,7 @@ function ServicesSection() {
               <CardContent className="space-y-4">
                 <p className="text-muted-foreground">{service.description}</p>
                 <Button className="w-full group">
-                  Learn More
+                  {t("home.learnMore")}
                   <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </Button>
               </CardContent>
@@ -479,14 +490,15 @@ function ServicesSection() {
 }
 
 function ContactSection() {
+  const { t, language } = useLanguage()
   return (
-    <section id="contact" className="py-20 bg-muted/50">
+    <section id="contact" className="py-20 bg-muted/50" lang={language}>
       <div className="container">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <div className="space-y-6">
-            <h2 className="text-3xl md:text-4xl font-bold">Begin Your Wellness Journey Today</h2>
+            <h2 className="text-3xl md:text-4xl font-bold">{t("home.contactTitle")}</h2>
             <p className="text-lg text-muted-foreground">
-              Have questions or ready to start? Reach out to our team for personalized support and guidance.
+              {t("home.contactDesc")}
             </p>
 
             <div className="space-y-4">
@@ -508,7 +520,7 @@ function ContactSection() {
                   </svg>
                 </div>
                 <div>
-                  <p className="font-medium">Email Us</p>
+                  <p className="font-medium">{t("home.emailUs")}</p>
                   <p className="text-muted-foreground">hello@mindfulspace.com</p>
                 </div>
               </div>
@@ -531,7 +543,7 @@ function ContactSection() {
                   </svg>
                 </div>
                 <div>
-                  <p className="font-medium">Call Us</p>
+                  <p className="font-medium">{t("home.callUs")}</p>
                   <p className="text-muted-foreground">(555) 123-4567</p>
                 </div>
               </div>
@@ -560,7 +572,7 @@ function ContactSection() {
                   </svg>
                 </div>
                 <div>
-                  <p className="font-medium">Visit Us</p>
+                  <p className="font-medium">{t("home.visitUs")}</p>
                   <p className="text-muted-foreground">123 Wellness Street, Mindful City</p>
                 </div>
               </div>
@@ -569,29 +581,29 @@ function ContactSection() {
 
           <Card className="border-none shadow-lg transform transition-all duration-300 hover:shadow-xl">
             <CardHeader>
-              <CardTitle>Get in Touch</CardTitle>
-              <CardDescription>Fill out the form below and we'll get back to you soon.</CardDescription>
+              <CardTitle>{t("home.getInTouch")}</CardTitle>
+              <CardDescription>{t("home.getInTouchDesc")}</CardDescription>
             </CardHeader>
             <CardContent>
               <form className="space-y-4">
                 <div className="grid grid-cols-2 gap-4">
                   <div className="space-y-2">
                     <label htmlFor="first-name" className="text-sm font-medium">
-                      First Name
+                      {t("home.firstName")}
                     </label>
                     <Input
                       id="first-name"
-                      placeholder="Enter your first name"
+                      placeholder={t("home.enterFirstName")}
                       className="transition-all focus:ring-2 focus:ring-primary/20"
                     />
                   </div>
                   <div className="space-y-2">
                     <label htmlFor="last-name" className="text-sm font-medium">
-                      Last Name
+                      {t("home.lastName")}
                     </label>
                     <Input
                       id="last-name"
-                      placeholder="Enter your last name"
+                      placeholder={t("home.enterLastName")}
                       className="transition-all focus:ring-2 focus:ring-primary/20"
                     />
                   </div>
@@ -599,41 +611,41 @@ function ContactSection() {
 
                 <div className="space-y-2">
                   <label htmlFor="email" className="text-sm font-medium">
-                    Email
+                    {t("home.email")}
                   </label>
                   <Input
                     id="email"
                     type="email"
-                    placeholder="Enter your email"
+                    placeholder={t("home.enterEmail")}
                     className="transition-all focus:ring-2 focus:ring-primary/20"
                   />
                 </div>
 
                 <div className="space-y-2">
                   <label htmlFor="phone" className="text-sm font-medium">
-                    Phone Number
+                    {t("home.phone")}
                   </label>
                   <Input
                     id="phone"
-                    placeholder="Enter your phone number"
+                    placeholder={t("home.enterPhone")}
                     className="transition-all focus:ring-2 focus:ring-primary/20"
                   />
                 </div>
 
                 <div className="space-y-2">
                   <label htmlFor="message" className="text-sm font-medium">
-                    Message
+                    {t("home.message")}
                   </label>
                   <Textarea
                     id="message"
-                    placeholder="How can we help you?"
+                    placeholder={t("home.howCanHelp")}
                     rows={4}
                     className="transition-all focus:ring-2 focus:ring-primary/20"
                   />
                 </div>
 
                 <Button type="submit" className="w-full group">
-                  Send Message
+                  {t("home.sendMessage")}
                   <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </Button>
               </form>
@@ -677,11 +689,6 @@ function Footer() {
               <li>
                 <Link href="/wellness-score" className="text-muted-foreground hover:text-primary transition-colors">
                   Wellness Score
-                </Link>
-              </li>
-              <li>
-                <Link href="#about" className="text-muted-foreground hover:text-primary transition-colors">
-                  About Us
                 </Link>
               </li>
               <li>

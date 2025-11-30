@@ -3,7 +3,12 @@
 @tailwind utilities;
 
 body {
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'Inter', 'Noto Sans Devanagari', Arial, Helvetica, sans-serif;
+}
+
+/* Devanagari script support */
+[lang="hi"], [lang="mr"] {
+  font-family: 'Noto Sans Devanagari', 'Inter', Arial, Helvetica, sans-serif;
 }
 
 @layer utilities {

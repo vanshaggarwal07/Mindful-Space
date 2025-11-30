@@ -33,6 +33,9 @@ export default function GamesPage() {
             <Link href="/wellness-score" className="text-sm font-medium hover:text-primary transition-colors">
               Wellness Score
             </Link>
+            <Link href="/tele-medication" className="text-sm font-medium hover:text-primary transition-colors">
+              Tele-Medication
+            </Link>
           </nav>
 
           <div className="flex gap-4">
@@ -173,8 +176,8 @@ export default function GamesPage() {
                 <div className="absolute -z-10 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] rounded-full bg-secondary/30 blur-3xl"></div>
                 <div className="relative rounded-2xl overflow-hidden shadow-2xl">
                   <Image
-                    src="/placeholder.svg?height=600&width=600&text=Mental+Games+Benefits"
-                    alt="Mental wellness games benefits"
+                    src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=800&h=600&fit=crop"
+                    alt="Mental wellness games benefits - people engaging in mindfulness activities"
                     width={600}
                     height={600}
                     className="w-full h-auto"
@@ -268,13 +271,13 @@ function MindfulBreathingGame() {
 
   return (
     <Card className="overflow-hidden transition-all duration-300 hover:shadow-lg">
-      <div className="h-48 bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center">
+      <div className="h-48 bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center overflow-hidden relative">
         <Image
-          src="/placeholder.svg?height=200&width=200&text=Breathing"
-          alt="Mindful Breathing"
-          width={200}
+          src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=400&h=200&fit=crop"
+          alt="Mindful Breathing - peaceful meditation scene"
+          width={400}
           height={200}
-          className="h-32 w-32 object-cover"
+          className="w-full h-full object-cover"
         />
       </div>
       <CardHeader>
@@ -332,13 +335,13 @@ function MemoryMatchGame() {
 
   return (
     <Card className="overflow-hidden transition-all duration-300 hover:shadow-lg">
-      <div className="h-48 bg-gradient-to-br from-blue-100 to-indigo-100 flex items-center justify-center">
+      <div className="h-48 bg-gradient-to-br from-blue-100 to-indigo-100 flex items-center justify-center overflow-hidden relative">
         <Image
-          src="/placeholder.svg?height=200&width=200&text=Memory+Match"
-          alt="Memory Match Game"
-          width={200}
+          src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=400&h=200&fit=crop"
+          alt="Memory Match Game - brain and memory visualization"
+          width={400}
           height={200}
-          className="h-32 w-32 object-cover"
+          className="w-full h-full object-cover"
         />
       </div>
       <CardHeader>
@@ -381,13 +384,13 @@ function MemoryMatchGame() {
 function EmotionRecognitionGame() {
   return (
     <Card className="overflow-hidden transition-all duration-300 hover:shadow-lg">
-      <div className="h-48 bg-gradient-to-br from-rose-100 to-pink-100 flex items-center justify-center">
+      <div className="h-48 bg-gradient-to-br from-rose-100 to-pink-100 flex items-center justify-center overflow-hidden relative">
         <Image
-          src="/placeholder.svg?height=200&width=200&text=Emotion+Recognition"
-          alt="Emotion Recognition"
-          width={200}
+          src="https://images.unsplash.com/photo-1529068755536-a5ade0dcb4e8?w=400&h=200&fit=crop"
+          alt="Emotion Recognition - emotional intelligence and empathy"
+          width={400}
           height={200}
-          className="h-32 w-32 object-cover"
+          className="w-full h-full object-cover"
         />
       </div>
       <CardHeader>
@@ -410,13 +413,13 @@ function EmotionRecognitionGame() {
 function GratitudeJournalGame() {
   return (
     <Card className="overflow-hidden transition-all duration-300 hover:shadow-lg">
-      <div className="h-48 bg-gradient-to-br from-amber-100 to-yellow-100 flex items-center justify-center">
+      <div className="h-48 bg-gradient-to-br from-amber-100 to-yellow-100 flex items-center justify-center overflow-hidden relative">
         <Image
-          src="/placeholder.svg?height=200&width=200&text=Gratitude+Journal"
-          alt="Gratitude Journal"
-          width={200}
+          src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&h=200&fit=crop"
+          alt="Gratitude Journal - journaling and writing"
+          width={400}
           height={200}
-          className="h-32 w-32 object-cover"
+          className="w-full h-full object-cover"
         />
       </div>
       <CardHeader>
@@ -439,13 +442,13 @@ function GratitudeJournalGame() {
 function StressReliefGame() {
   return (
     <Card className="overflow-hidden transition-all duration-300 hover:shadow-lg">
-      <div className="h-48 bg-gradient-to-br from-teal-100 to-green-100 flex items-center justify-center">
+      <div className="h-48 bg-gradient-to-br from-teal-100 to-green-100 flex items-center justify-center overflow-hidden relative">
         <Image
-          src="/placeholder.svg?height=200&width=200&text=Stress+Relief"
-          alt="Stress Relief"
-          width={200}
+          src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=400&h=200&fit=crop"
+          alt="Stress Relief - peaceful nature scene for relaxation"
+          width={400}
           height={200}
-          className="h-32 w-32 object-cover"
+          className="w-full h-full object-cover"
         />
       </div>
       <CardHeader>
@@ -468,13 +471,13 @@ function StressReliefGame() {
 function FocusTrainerGame() {
   return (
     <Card className="overflow-hidden transition-all duration-300 hover:shadow-lg">
-      <div className="h-48 bg-gradient-to-br from-violet-100 to-purple-100 flex items-center justify-center">
+      <div className="h-48 bg-gradient-to-br from-violet-100 to-purple-100 flex items-center justify-center overflow-hidden relative">
         <Image
-          src="/placeholder.svg?height=200&width=200&text=Focus+Trainer"
-          alt="Focus Trainer"
-          width={200}
+          src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=200&fit=crop"
+          alt="Focus Trainer - concentration and mindfulness"
+          width={400}
           height={200}
-          className="h-32 w-32 object-cover"
+          className="w-full h-full object-cover"
         />
       </div>
       <CardHeader>

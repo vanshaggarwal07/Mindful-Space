@@ -53,7 +53,6 @@ const SignUp: React.FC = () => {
             <Link href="/">Home</Link>
             <Link href="/games">Interactive Games</Link>
             <Link href="/wellness-score">Wellness Score</Link>
-            <Link href="/about">About Us</Link>
             <Link href="/services">Services</Link>
             <Link href="/contact">Contact</Link>
           </div>

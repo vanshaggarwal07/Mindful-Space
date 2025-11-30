@@ -62,6 +62,9 @@ export default function WellnessScorePage() {
             <Link href="/wellness-score" className="text-sm font-medium text-primary">
               Wellness Score
             </Link>
+            <Link href="/tele-medication" className="text-sm font-medium hover:text-primary transition-colors">
+              Tele-Medication
+            </Link>
           </nav>
 
           <div className="flex gap-4">
