@@ -1,23 +1,27 @@
 "use client"
 
-import Link from "next/link"
-import Image from "next/image"
+import { LanguageSwitcher } from "@/components/LanguageSwitcher"
+import { TollFreeModal } from "@/components/TollFreeModal"
 import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Heart, Brain, Smile, Users, ArrowRight, CheckCircle, Menu, X } from "lucide-react"
-import { useState } from "react"
-import coverphoto from '@/coverphoto.jpg';
 import { useLanguage } from "@/contexts/LanguageContext"
-import { LanguageSwitcher } from "@/components/LanguageSwitcher"
+import coverphoto from '@/coverphoto.jpg'
+import { ArrowRight, Brain, CheckCircle, Heart, Menu, Phone, Smile, Users, X } from "lucide-react"
+import Image from "next/image"
+import Link from "next/link"
+import { useState } from "react"
 
 export default function Home() {
+  const [isTollFreeModalOpen, setIsTollFreeModalOpen] = useState(false)
+
   return (
     <div className="flex min-h-screen flex-col">
-      <Header />
+      <Header onTollFreeClick={() => setIsTollFreeModalOpen(true)} />
       <main>
-        <HeroSection />
+        <HeroSection onTollFreeClick={() => setIsTollFreeModalOpen(true)} />
+        <IVRSection onTollFreeClick={() => setIsTollFreeModalOpen(true)} />
         <FeaturesSection />
         <AboutSection />
         <TestimonialsSection />
@@ -25,11 +29,12 @@ export default function Home() {
         <ContactSection />
       </main>
       <Footer />
+      <TollFreeModal isOpen={isTollFreeModalOpen} onClose={() => setIsTollFreeModalOpen(false)} />
     </div>
   )
 }
 
-function Header() {
+function Header({ onTollFreeClick }: { onTollFreeClick: () => void }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const { t, language } = useLanguage()
 
@@ -42,9 +47,7 @@ function Header() {
         </Link>
 
         <nav className="hidden md:flex gap-6">
-          <Link href="/" className="text-sm font-medium hover:text-primary transition-colors">
-            {t("nav.home")}
-          </Link>
+          
           <Link href="/games" className="text-sm font-medium hover:text-primary transition-colors">
             {t("nav.games")}
           </Link>
@@ -64,6 +67,15 @@ function Header() {
 
         <div className="hidden md:flex gap-4 items-center">
           <LanguageSwitcher />
+          <Button 
+            onClick={onTollFreeClick}
+            variant="ghost" 
+            size="sm"
+            className="gap-2 text-green-600 hover:text-green-700 hover:bg-green-50 dark:hover:bg-green-950/20"
+          >
+            <Phone className="h-4 w-4" />
+            {t("IVR") || "Call Support"}
+          </Button>
           <Link href="/login" className="text-sm font-medium hover:text-primary transition-colors">
             <Button variant="outline" size="sm">
               {t("nav.login")}
@@ -140,7 +152,7 @@ function Header() {
   )
 }
 
-function HeroSection() {
+function HeroSection({ onTollFreeClick }: { onTollFreeClick: () => void }) {
   const { t, language } = useLanguage()
   return (
     <section className="relative py-20 md:py-28 overflow-hidden" lang={language}>
@@ -166,9 +178,10 @@ function HeroSection() {
               <Button size="lg" variant="outline" className="group">
                 <Link href="/games" className="flex items-center">
                   {t("home.tryGames")}
-                  <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  <ArrowRight className="ml-2 h-6 w-6  transition-transform group-hover:translate-x-1" />
                 </Link>
               </Button>
+             
             </div>
             <div className="flex items-center gap-4 pt-4">
               <div className="flex -space-x-2">
@@ -205,6 +218,66 @@ function HeroSection() {
   className="w-full h-auto"
   priority
 />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function IVRSection({ onTollFreeClick }: { onTollFreeClick: () => void }) {
+  const { t, language } = useLanguage()
+
+  return (
+    <section className="py-12 md:py-16 bg-gradient-to-r from-red-50 to-red-50/50 dark:from-red-950/20 dark:to-red-950/10" lang={language}>
+      <div className="container">
+        <div className="flex flex-col md:flex-row items-center justify-center gap-8">
+          {/* IVR Box */}
+          <div className="flex items-center gap-6">
+            <div className="relative">
+              {/* Red Box Background */}
+              <div className="absolute -inset-2 bg-red-600 rounded-2xl blur-lg opacity-50"></div>
+              <div className="relative bg-red-600 rounded-2xl p-8 shadow-2xl transform hover:scale-105 transition-transform duration-300">
+                {/* Phone Icon with Animation */}
+                <div className="flex flex-col items-center gap-3">
+                  <div className="animate-pulse">
+                    <Phone className="h-12 w-12 text-white" />
+                  </div>
+                  <div className="text-center">
+                    <p className="text-white font-bold text-2xl">123</p>
+                    <p className="text-red-100 text-sm font-semibold">IVR</p>
+                    <p className="text-red-100 text-xs mt-1">24/7 Support</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Text Content */}
+            <div className="flex-1">
+              <h2 className="text-3xl md:text-4xl font-bold mb-3">
+                {t("Toll Free AI-Assistant") || "Need Immediate Help?"}
+              </h2>
+              <p className="text-lg text-muted-foreground mb-4">
+                {t("IVR") || "Call our 24/7 Interactive Voice Response system for instant support and guidance on mental wellness."}
+              </p>
+              <div className="flex flex-wrap gap-3">
+                <Button
+                  onClick={onTollFreeClick}
+                  size="lg"
+                  className="gap-2 bg-red-600 hover:bg-red-700"
+                >
+                  <Phone className="h-4 w-4" />
+                  {t("Call Now") || "Call Now"}
+                </Button>
+                <Button
+                  variant="outline"
+                  size="lg"
+                  className="gap-2 border-red-300 text-red-600 hover:bg-red-50 dark:border-red-700 dark:hover:bg-red-950/20"
+                >
+                  {t("home.learnMore") || "Learn More"}
+                </Button>
+              </div>
             </div>
           </div>
         </div>

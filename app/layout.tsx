@@ -5,8 +5,7 @@ import './globals.css'
 
 export const metadata: Metadata = {
   title: 'Mindful Space',
-  description: 'Created with v0',
-  generator: 'v0.dev',
+  
 }
 
 export default function RootLayout({
@@ -31,3 +30,5 @@ export default function RootLayout({
     </html>
   )
 }
+
+
