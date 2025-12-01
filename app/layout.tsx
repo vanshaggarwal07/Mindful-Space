@@ -1,7 +1,7 @@
+import { LanguageProvider } from '@/contexts/LanguageContext'
 import type { Metadata } from 'next'
 import Script from 'next/script'
 import './globals.css'
-import { LanguageProvider } from '@/contexts/LanguageContext'
 
 export const metadata: Metadata = {
   title: 'Mindful Space',
@@ -25,15 +25,8 @@ export default function RootLayout({
         <LanguageProvider>
           {children}
         </LanguageProvider>
-        <Script
-          src="https://cdn.botpress.cloud/webchat/v3.4/inject.js"
-          strategy="afterInteractive"
-        />
-        <Script
-          src="https://files.bpcontent.cloud/2025/09/30/13/20250930135823-GNVR17NB.js"
-          strategy="afterInteractive"
-          defer
-        />
+      <script src="https://cdn.botpress.cloud/webchat/v3.3/inject.js" defer></script>
+<script src="https://files.bpcontent.cloud/2025/09/30/13/20250930135823-GNVR17NB.js" defer></script>
       </body>
     </html>
   )
