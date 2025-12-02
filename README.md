@@ -46,35 +46,6 @@ npm run dev
 
 4. Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-## Deployment
-
-### Deploy to Vercel (Recommended)
-
-1. Push your code to GitHub
-2. Go to [vercel.com](https://vercel.com)
-3. Click "Add New Project"
-4. Import your GitHub repository
-5. Vercel will auto-detect Next.js settings
-6. Click "Deploy"
-
-Your site will be live at `https://your-project-name.vercel.app`
-
-### Deploy via Vercel CLI
-
-1. Install Vercel CLI:
-```bash
-npm install -g vercel
-```
-
-2. Login to Vercel:
-```bash
-vercel login
-```
-
-3. Deploy:
-```bash
-vercel --prod
-```
 
 ## Project Structure
 
@@ -96,13 +67,6 @@ vercel --prod
 │   └── mr.json            # Marathi
 └── public/                 # Static assets
 ```
-
-## Scripts
-
-- `npm run dev` - Start development server
-- `npm run build` - Build for production
-- `npm run start` - Start production server
-- `npm run lint` - Run ESLint
 
 ## License
 
